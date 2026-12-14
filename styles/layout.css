@@ -1,0 +1,55 @@
+/* App grid: top bar across, viewer and strip on the left, panel on the right. */
+body {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top"
+    "view panel"
+    "strip panel";
+  overflow: hidden;
+}
+
+.top {
+  grid-area: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage {
+  grid-area: view;
+  min-height: 0;
+}
+
+.strip {
+  grid-area: strip;
+  border-top: 1px solid var(--line);
+}
+
+.panel {
+  grid-area: panel;
+  border-left: 1px solid var(--line);
+}
+
+/* Under 820px everything stacks in one scrolling column. */
+@media (max-width: 820px) {
+  body {
+    height: auto;
+    overflow: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "view"
+      "strip"
+      "panel";
+  }
+
+  .stage {
+    height: 62vh;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

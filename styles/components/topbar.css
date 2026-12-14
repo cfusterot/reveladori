@@ -1,0 +1,29 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font: 600 19px/1 "Barlow Semi Condensed", sans-serif;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* The little film-frame logo */
+.brand i {
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c9662e, var(--acc));
+  box-shadow: inset 0 0 0 2px #1c1d1f, 0 0 0 1px #c9662e;
+}
+
+.brand small {
+  font: 500 13px Barlow, sans-serif;
+  color: var(--mut);
+}

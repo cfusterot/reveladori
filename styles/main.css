@@ -1,0 +1,16 @@
+/* Entry stylesheet: the only one linked from index.html.
+   The layer order below sets precedence between files; within a file,
+   later rules still win over earlier ones of equal specificity. */
+@layer base, layout, components, utilities;
+
+@import url("base.css") layer(base);
+@import url("layout.css") layer(layout);
+
+@import url("components/controls.css") layer(components);
+@import url("components/topbar.css") layer(components);
+@import url("components/viewer.css") layer(components);
+@import url("components/strip.css") layer(components);
+@import url("components/panel.css") layer(components);
+@import url("components/overlays.css") layer(components);
+
+@import url("utilities.css") layer(utilities);
