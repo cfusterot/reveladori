@@ -32,7 +32,7 @@
 <nav class="strip" id="strip" aria-label="Fotogramas del rollo"></nav>
 
 <aside class="panel">
-  <div class="hist"><canvas id="hc"></canvas><p class="meta" id="meta">—</p><p class="meta" id="clipW" style="color:var(--acc2)" hidden>El escaneo tiene canales saturados (sobre todo el rojo): baja un poco la exposición del escáner para no perder detalle en las sombras.</p></div>
+  <div class="hist"><canvas id="hc"></canvas><p class="meta" id="meta">—</p><p class="meta" id="clipW" style="color:var(--color-accent-soft)" hidden>El escaneo tiene canales saturados (sobre todo el rojo): baja un poco la exposición del escáner para no perder detalle en las sombras.</p></div>
 
   <section class="sec">
     <h2>Revelado</h2>
@@ -110,7 +110,7 @@
   <div class="row">Formato <select id="eFmt"><option value="tif">TIFF 16 bits</option><option value="png">PNG 16 bits</option><option value="jpg">JPEG</option></select></div>
   <div class="row">Tamaño <select id="eSize"><option value="0">Resolución completa</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option></select></div>
   <div class="row" id="eQrow"><label for="eQ">Calidad (10 = máxima)</label><input type="range" id="eQ" min="1" max="10" step="1" style="flex:1"><output id="eQo"></output></div>
-  <p class="hint" id="eEst" style="color:var(--ink)"></p><p class="hint" id="eInfo"></p>
+  <p class="hint" id="eEst" style="color:var(--color-text)"></p><p class="hint" id="eInfo"></p>
   <div class="btns"><button class="btn acc" id="eGo">Exportar</button><button class="btn" id="eCancel">Cancelar</button></div></div></div>
 <div class="toast" id="toast"></div>
 

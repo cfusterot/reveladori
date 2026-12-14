@@ -1,8 +1,9 @@
 /* Entry stylesheet: the only one linked from index.html.
    The layer order below sets precedence between files; within a file,
    later rules still win over earlier ones of equal specificity. */
-@layer base, layout, components, utilities;
+@layer tokens, base, layout, components, utilities;
 
+@import url("tokens.css") layer(tokens);
 @import url("base.css") layer(base);
 @import url("layout.css") layer(layout);
 
