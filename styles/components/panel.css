@@ -47,8 +47,20 @@ details[open] summary {
   margin: var(--space-3) 0 0;
 }
 
-/* Colour swatch of the picked film base */
+/* Warning line under the histogram */
+.meta.warn {
+  color: var(--color-accent-soft);
+}
+
+/* Hint that carries the main message, e.g. the export size estimate */
+.hint.strong {
+  color: var(--color-text);
+}
+
+/* Colour swatch of the picked film base. Hidden until the script sets
+   style.display once a base has been picked. */
 .sw {
+  display: none;
   width: 14px;
   height: 14px;
   border-radius: 3px; /* off-scale */
@@ -62,4 +74,9 @@ details[open] summary {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   margin: var(--space-6) 0 var(--space-1);
+}
+
+/* Crop sliders container */
+#slGeo {
+  margin-top: var(--space-4);
 }

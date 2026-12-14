@@ -34,6 +34,10 @@
   overflow: auto;
 }
 
+.modal.narrow > div {
+  width: min(440px, 94vw);
+}
+
 /* "Open in a new tab" link, styled as a .btn */
 #mOpen {
   text-decoration: none;

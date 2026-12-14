@@ -24,6 +24,12 @@
   display: none;
 }
 
+/* Top-right tag (zoom level) */
+.tag.right {
+  left: auto;
+  right: var(--space-6);
+}
+
 .busy {
   position: absolute;
   inset: 0;
