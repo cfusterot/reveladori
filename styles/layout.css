@@ -2,7 +2,7 @@
 body {
   height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
     "top top"
@@ -13,7 +13,7 @@ body {
 
 .top {
   grid-area: top;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .stage {
@@ -23,12 +23,12 @@ body {
 
 .strip {
   grid-area: strip;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
 }
 
 .panel {
   grid-area: panel;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--color-border);
 }
 
 /* Under 820px everything stacks in one scrolling column. */
@@ -50,6 +50,6 @@ body {
 
   .panel {
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--color-border);
   }
 }

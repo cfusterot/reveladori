@@ -1,19 +1,19 @@
 /* Operator panel on the right: histogram, then collapsible sections. */
 .panel {
-  background: var(--panel);
+  background: var(--color-surface);
   overflow-y: auto;
 }
 
 .sec {
-  padding: 12px 16px 14px;
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-6) var(--space-7) 14px; /* off-scale: 14px */
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sec h2,
 .sec summary {
-  font: 600 14px/1.2 "Barlow Semi Condensed", sans-serif;
-  margin: 0 0 10px;
-  color: var(--ink);
+  font: 600 var(--text-md)/1.2 var(--font-display);
+  margin: 0 0 var(--space-5);
+  color: var(--color-text);
   letter-spacing: .01em;
 }
 
@@ -23,43 +23,43 @@
 }
 
 details[open] summary {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-5);
 }
 
 /* Histogram */
 .hist {
-  padding: 12px 16px 10px;
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-6) var(--space-7) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
 }
 
 #hc {
   width: 100%;
   height: 92px;
   display: block;
-  background: #18191b;
-  border-radius: 6px;
+  background: var(--color-sunken);
+  border-radius: var(--radius-sm);
 }
 
 .meta,
 .hint {
-  font-size: 13px;
-  color: var(--mut);
-  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-3) 0 0;
 }
 
 /* Colour swatch of the picked film base */
 .sw {
   width: 14px;
   height: 14px;
-  border-radius: 3px;
+  border-radius: 3px; /* off-scale */
   vertical-align: -2px;
-  margin-right: 6px;
-  border: 1px solid #666;
+  margin-right: var(--space-3);
+  border: 1px solid var(--color-swatch-border);
 }
 
 /* Subheading inside a section */
 .sub {
-  font-size: 13px;
-  color: var(--mut);
-  margin: 12px 0 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-6) 0 var(--space-1);
 }

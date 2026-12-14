@@ -2,7 +2,7 @@
    .drop and .cropbar by setting style.display, so display:none is their default. */
 .stage {
   position: relative;
-  background: var(--well);
+  background: var(--color-well);
 }
 
 #cv {
@@ -15,12 +15,12 @@
 
 .tag {
   position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: rgba(0,0,0,.6);
-  font-size: 13px;
+  left: var(--space-6);
+  top: var(--space-6);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-scrim-soft);
+  font-size: var(--text-sm);
   display: none;
 }
 
@@ -29,37 +29,37 @@
   inset: 0;
   display: none;
   place-items: center;
-  background: rgba(20,21,22,.55);
-  font-size: 15px;
+  background: var(--color-busy-scrim);
+  font-size: var(--text-base);
 }
 
 .busy span {
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: #2a2b2e;
-  border: 1px solid var(--line);
+  padding: var(--space-5) var(--space-7);
+  border-radius: 8px; /* off-scale */
+  background: var(--color-busy-surface);
+  border: 1px solid var(--color-border);
 }
 
 .drop {
   position: absolute;
-  inset: 10px;
-  border: 2px dashed var(--acc);
-  border-radius: 12px;
+  inset: var(--space-5);
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-lg);
   display: none;
   place-items: center;
-  background: rgba(255,122,61,.08);
-  font-size: 18px;
+  background: var(--color-drop-fill);
+  font-size: var(--text-lg);
 }
 
 .cropbar {
   position: absolute;
   left: 50%;
-  bottom: 12px;
+  bottom: var(--space-6);
   transform: translateX(-50%);
   display: none;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 10px;
-  background: rgba(30,31,33,.9);
-  border: 1px solid var(--line);
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: 10px; /* off-scale */
+  background: var(--color-cropbar);
+  border: 1px solid var(--color-border);
 }
