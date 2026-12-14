@@ -1,0 +1,73 @@
+/* Film strip of frames along the bottom. The script builds .fr buttons with
+   .im (thumbnail well), .ph (loading placeholder) and the .addt tile. */
+.strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: #18191b;
+  scroll-snap-type: x proximity;
+}
+
+.fr {
+  flex: none;
+  width: 118px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #0f1011;
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+  overflow: hidden;
+}
+
+.fr.on {
+  border-color: var(--acc);
+}
+
+.fr .im {
+  height: 78px;
+  display: grid;
+  place-items: center;
+  background: #0c0c0d;
+}
+
+.fr img {
+  max-width: 100%;
+  max-height: 78px;
+  display: block;
+}
+
+.fr .ph {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #333;
+  animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: #555;
+  }
+}
+
+.fr span {
+  display: block;
+  padding: 3px 6px;
+  font-size: 12px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr.addt {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #44464a;
+  color: var(--mut);
+  font-size: 13px;
+  min-height: 104px;
+}
