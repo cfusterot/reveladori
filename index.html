@@ -22,7 +22,7 @@
 
 <section class="stage" id="view">
   <canvas id="cv"></canvas>
-    <div class="tag" id="zoomTag" style="left:auto;right:12px"></div>
+    <div class="tag right" id="zoomTag"></div>
   <div class="tag" id="pickTag"></div>
   <div class="cropbar" id="cropbar"><button class="btn" id="cbReset">Restablecer</button><button class="btn on" id="cbDone">Listo</button></div>
   <div class="drop" id="drop">Suelta aquí tus escaneos TIFF o RAW</div>
@@ -32,11 +32,11 @@
 <nav class="strip" id="strip" aria-label="Fotogramas del rollo"></nav>
 
 <aside class="panel">
-  <div class="hist"><canvas id="hc"></canvas><p class="meta" id="meta">—</p><p class="meta" id="clipW" style="color:var(--color-accent-soft)" hidden>El escaneo tiene canales saturados (sobre todo el rojo): baja un poco la exposición del escáner para no perder detalle en las sombras.</p></div>
+  <div class="hist"><canvas id="hc"></canvas><p class="meta" id="meta">—</p><p class="meta warn" id="clipW" hidden>El escaneo tiene canales saturados (sobre todo el rojo): baja un poco la exposición del escáner para no perder detalle en las sombras.</p></div>
 
   <section class="sec">
     <h2>Revelado</h2>
-    <p class="sub" style="margin-top:0">Escáner</p>
+    <p class="sub flush-top">Escáner</p>
     <div class="seg two" id="scanSeg"><button data-v="v330">Epson V330</button><button data-v="valoi">Valoi</button></div>
     <p class="sub">Película</p>
     <div class="seg three" id="filmSeg"><button data-v="color" title="Negativo de color">Color</button><button data-v="bw" title="Negativo en blanco y negro">B/N</button><button data-v="slide" title="Diapositiva (positivo, E-6)">Diapositiva</button></div>
@@ -46,22 +46,22 @@
     <label class="chk"><input type="checkbox" id="linesChk" checked>Quitar líneas del escáner</label>
     <p class="hint" id="linesInfo" hidden></p>
     <label class="chk"><input type="checkbox" id="rollMode">Balance fijo para todo el rollo</label>
-    <div class="row"><span class="hint" id="refName" style="margin:0">Referencia: ninguna</span><button class="btn sm" id="setRef">Usar este</button></div>
+    <div class="row"><span class="hint flush" id="refName">Referencia: ninguna</span><button class="btn sm" id="setRef">Usar este</button></div>
     <p class="hint">Cada perfil está calibrado para que tus escaneos queden como un escaneo Frontier.</p>
   </section>
 
   <section class="sec"><h2>Básicos</h2>
-    <div class="btns" style="margin-top:0"><button class="btn sm" id="pickB" title="Tecla M · fija los negros">Borde</button><button class="btn sm" id="autoG" title="Equilibra el color según la foto">Auto</button></div>
+    <div class="btns flush-top"><button class="btn sm" id="pickB" title="Tecla M · fija los negros">Borde</button><button class="btn sm" id="autoG" title="Equilibra el color según la foto">Auto</button></div>
     <p class="sub">Haz clic en algo cuyo color conozcas</p>
     <div class="btns" id="refs"><button class="btn sm" id="pickG" data-t="gray" title="Tecla N · una pared, papel, asfalto, cielo nublado">Gris o blanco</button><button class="btn sm" data-t="skin" title="Una cara o una mano con luz normal">Piel</button><button class="btn sm" data-t="sky" title="Cielo azul despejado, no el horizonte">Cielo azul</button></div>
     <div class="btns" id="pickXr" hidden><button class="btn sm" id="pickXB">Quitar borde</button><button class="btn sm" id="pickXG">Quitar gris</button></div>
-    <p class="hint" id="pickInfo"><span class="sw" id="pickSw" style="display:none"></span><span id="pickT"></span></p>
+    <p class="hint" id="pickInfo"><span class="sw" id="pickSw"></span><span id="pickT"></span></p>
     <div id="slBasic"></div></section>
 
   <section class="sec">
     <h2>Recortar</h2>
     <div class="row">Aspecto <span class="asp"><select id="aspect"><option value="orig">Original</option><option value="libre">Libre</option><option value="1.5">3:2</option><option value="0.6667">2:3</option><option value="1.25">5:4</option><option value="0.8">4:5</option><option value="1">1:1</option><option value="0.8571">6:7</option><option value="1.7778">16:9</option><option value="cur" id="aspCur" hidden>Actual</option></select><button class="ico" id="aspSwap" title="Cambiar entre horizontal y vertical"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="10" height="11" rx="1.5"/><path d="M10 4h4a5 5 0 0 1 5 5v2"/><path d="M16.5 8.5 19 11l2.5-2.5"/></svg></button><button class="ico" id="aspLock" title="Bloquear la proporción"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="lockArc" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></div>
-    <div id="slGeo" style="margin-top:8px"></div>
+    <div id="slGeo"></div>
     <div class="row">Superposición de recorte <select id="ovl"><option value="3">Tercios</option><option value="4">Cuadrícula</option><option value="0">Ninguna</option></select></div>
     <div class="btns"><button class="btn sm" id="cropAuto">Recorte automático</button><button class="btn sm" id="cropEdit">Editar recorte</button><button class="btn sm" id="cropReset">Restablecer</button></div>
     <p class="sub">Rotar y voltear</p>
@@ -102,15 +102,15 @@
       <li>Diapositivas: escanéalas igual (positiva en color) y elige Película: Diapositiva. No se invierten; «Gris o blanco» quita una dominante.</li>
     </ol>
   </details>
-  <div class="sec"><p class="hint" style="margin:0">Atajos: ← → fotogramas · B antes/después · Z zoom 100 % / 200 % (arrastra para moverte) · C recortar · M borde · N punto gris · Ctrl+Z deshacer · doble clic en un control lo pone a cero.</p></div>
+  <div class="sec"><p class="hint flush">Atajos: ← → fotogramas · B antes/después · Z zoom 100 % / 200 % (arrastra para moverte) · C recortar · M borde · N punto gris · Ctrl+Z deshacer · doble clic en un control lo pone a cero.</p></div>
 </aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div><b id="mT">Exportación lista</b><p class="hint" id="mP"></p><img id="mI" alt="Imagen exportada" hidden><div class="btns"><button class="btn acc" id="mDl">Descargar</button><a class="btn" id="mOpen" href="https://claude.ai/artifact/Gi3dzgkorRsFFRtnY5bRMp" target="_blank" rel="noopener" hidden>Abrir en pestaña nueva</a><button class="btn" id="mClose">Cerrar</button></div></div></div>
-<div class="modal" id="eModal" role="dialog" aria-modal="true" aria-labelledby="eT"><div style="width:min(440px,94vw)"><b id="eT">Exportar todo el rollo</b>
+<div class="modal narrow" id="eModal" role="dialog" aria-modal="true" aria-labelledby="eT"><div><b id="eT">Exportar todo el rollo</b>
   <div class="row">Formato <select id="eFmt"><option value="tif">TIFF 16 bits</option><option value="png">PNG 16 bits</option><option value="jpg">JPEG</option></select></div>
   <div class="row">Tamaño <select id="eSize"><option value="0">Resolución completa</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option></select></div>
-  <div class="row" id="eQrow"><label for="eQ">Calidad (10 = máxima)</label><input type="range" id="eQ" min="1" max="10" step="1" style="flex:1"><output id="eQo"></output></div>
-  <p class="hint" id="eEst" style="color:var(--color-text)"></p><p class="hint" id="eInfo"></p>
+  <div class="row" id="eQrow"><label for="eQ">Calidad (10 = máxima)</label><input type="range" id="eQ" min="1" max="10" step="1"><output id="eQo"></output></div>
+  <p class="hint strong" id="eEst"></p><p class="hint" id="eInfo"></p>
   <div class="btns"><button class="btn acc" id="eGo">Exportar</button><button class="btn" id="eCancel">Cancelar</button></div></div></div>
 <div class="toast" id="toast"></div>
 

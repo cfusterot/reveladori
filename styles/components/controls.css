@@ -208,6 +208,10 @@ input[type=range]::-moz-range-thumb {
   font-size: var(--text-md);
 }
 
+.row input[type=range] {
+  flex: 1;
+}
+
 select {
   min-height: var(--control-h);
   border-radius: var(--radius-md);
