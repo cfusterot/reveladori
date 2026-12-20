@@ -1,0 +1,140 @@
+/* VOICE: a quiet darkroom workstation, an instrument rather than a poster.
+   IDEA: a minilab scanner station: lit viewer, operator panel, film strip running along the bottom.
+   PICTURE: the frame itself, large, in a neutral grey well.
+   COLOUR and TYPE: neutral greys so colour judgement stays honest; the orange of the film mask is the only accent. Barlow + Barlow Semi Condensed.
+   LAYOUT: viewer left, 330px panel right, strip below; stacks under 820px. */
+
+/* Two tiers. Primitives are raw values and are only referenced from this
+   file. Components use the semantic tokens below them.
+
+   Breakpoint: the layout stacks at max-width 820px (layout.css, viewer.css).
+   Custom properties can't be used in media queries, so it is written out
+   in each @media rule. */
+
+:root {
+  /* ---------- Primitives ---------- */
+
+  /* Grey ramp. The number is CIELAB lightness x10, so the scale is
+     perceptual and near-duplicates sit next to each other
+     (e.g. --grey-067 / --grey-068). */
+  --grey-033: #0c0c0d;
+  --grey-046: #0f1011;
+  --grey-067: #141516;
+  --grey-068: #151515;
+  --grey-087: #18191b;
+  --grey-107: #1c1d1f;
+  --grey-142: #232427;
+  --grey-175: #2a2b2e;
+  --grey-189: #2c2e31;
+  --grey-213: #333;
+  --grey-226: #34363a;
+  --grey-230: #35373b;
+  --grey-297: #44464a;
+  --grey-323: #4a4c50;
+  --grey-362: #555;
+  --grey-432: #666;
+  --grey-654: #a09f9a;
+  --grey-799: #c9c6be;
+  --grey-860: #d9d7d2;
+  --grey-917: #e9e7e2;
+  --grey-941: #f0eee9;
+
+  /* Oranges: the film-mask accent, same numbering. */
+  --orange-052: #1a0f08;
+  --orange-542: #c9662e;
+  --orange-662: #ff7a3d;
+  --orange-786: #ffb08a;
+
+  /* ---------- Semantic: colour ---------- */
+
+  /* Surfaces */
+  --color-bg: var(--grey-107);
+  --color-well: var(--grey-067);
+  --color-sunken: var(--grey-087);
+  --color-surface: var(--grey-142);
+  --color-control: var(--grey-189);
+  --color-control-hover: var(--grey-230);
+
+  /* Lines */
+  --color-border: var(--grey-226);
+  --color-border-strong: var(--grey-297);
+  --color-track: var(--grey-323);
+
+  /* Text */
+  --color-text: var(--grey-917);
+  --color-text-muted: var(--grey-654);
+  --color-text-inverse: var(--grey-068);
+  --color-on-accent: var(--orange-052);
+
+  /* Accent */
+  --color-accent: var(--orange-662);
+  --color-accent-soft: var(--orange-786);
+  --color-accent-deep: var(--orange-542);
+
+  /* Overlays */
+  --color-scrim: rgba(0,0,0,.7);
+  --color-scrim-soft: rgba(0,0,0,.6);
+  --color-inverse-surface: var(--grey-941);
+
+  /* Slider data: white-balance track gradients */
+  --color-temp-cool: #4f7fd9;
+  --color-temp-warm: #e0b432;
+  --color-tint-green: #4fb35a;
+  --color-tint-magenta: #c552b8;
+  --color-neutral: var(--grey-799);
+
+  /* One-offs */
+  --color-frame: var(--grey-046);              /* strip thumbnail tile */
+  --color-frame-well: var(--grey-033);         /* behind the thumbnail image */
+  --color-placeholder: var(--grey-213);        /* loading pulse, from */
+  --color-placeholder-pulse: var(--grey-362);  /* loading pulse, to */
+  --color-swatch-border: var(--grey-432);
+  --color-range-thumb: var(--grey-860);
+  --color-busy-surface: var(--grey-175);
+  --color-busy-scrim: rgba(20,21,22,.55);
+  --color-cropbar: rgba(30,31,33,.9);
+  --color-drop-fill: rgba(255,122,61,.08);
+
+  /* ---------- Semantic: type ---------- */
+
+  --font-body: Barlow, system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;  /* body copy */
+  --text-lg: 18px;
+  --text-xl: 19px;
+
+  /* ---------- Semantic: space ---------- */
+
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 16px;
+  --space-8: 20px;
+
+  /* ---------- Semantic: radius ---------- */
+
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 7px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ---------- Semantic: sizes ---------- */
+
+  --control-h: 36px;
+  --control-h-sm: 32px;
+  --control-h-lg: 44px;
+  --panel-w: 330px;
+  --thumb-w: 118px;
+  --thumb-h: 78px;
+
+  --z-modal: 8;
+  --z-toast: 9;
+}

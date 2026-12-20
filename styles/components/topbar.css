@@ -1,0 +1,29 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 14px; /* off-scale: 14px */
+  flex-wrap: wrap;
+}
+
+.brand {
+  font: 600 var(--text-xl)/1 var(--font-display);
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px; /* off-scale */
+}
+
+/* The little film-frame logo */
+.brand i {
+  width: 18px;
+  height: 13px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--color-accent-deep), var(--color-accent));
+  box-shadow: inset 0 0 0 2px var(--color-bg), 0 0 0 1px var(--color-accent-deep);
+}
+
+.brand small {
+  font: 500 var(--text-sm) var(--font-body);
+  color: var(--color-text-muted);
+}

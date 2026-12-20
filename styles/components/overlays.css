@@ -1,0 +1,57 @@
+/* Modals and the toast. The script shows them by setting style.display. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px; /* off-scale */
+  transform: translateX(-50%);
+  padding: var(--space-5) var(--space-7);
+  border-radius: 8px; /* off-scale */
+  background: var(--color-inverse-surface);
+  color: var(--color-text-inverse);
+  font-size: var(--text-md);
+  display: none;
+  z-index: var(--z-toast);
+  max-width: 90vw;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+  display: none;
+  place-items: center;
+  z-index: var(--z-modal);
+  padding: var(--space-8);
+}
+
+.modal > div {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+  max-width: min(720px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal.narrow > div {
+  width: min(440px, 94vw);
+}
+
+/* "Open in a new tab" link, styled as a .btn */
+#mOpen {
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#mOpen:not([hidden]) {
+  display: inline-flex;
+}
+
+.modal img {
+  max-width: 100%;
+  max-height: 60vh;
+  display: block;
+  margin: var(--space-5) 0;
+}

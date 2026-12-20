@@ -1,0 +1,73 @@
+/* Film strip of frames along the bottom. The script builds .fr buttons with
+   .im (thumbnail well), .ph (loading placeholder) and the .addt tile. */
+.strip {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-sunken);
+  scroll-snap-type: x proximity;
+}
+
+.fr {
+  flex: none;
+  width: var(--thumb-w);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-frame);
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+  overflow: hidden;
+}
+
+.fr.on {
+  border-color: var(--color-accent);
+}
+
+.fr .im {
+  height: var(--thumb-h);
+  display: grid;
+  place-items: center;
+  background: var(--color-frame-well);
+}
+
+.fr img {
+  max-width: 100%;
+  max-height: var(--thumb-h);
+  display: block;
+}
+
+.fr .ph {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: var(--color-placeholder);
+  animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: var(--color-placeholder-pulse);
+  }
+}
+
+.fr span {
+  display: block;
+  padding: 3px var(--space-3); /* off-scale: 3px */
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr.addt {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  min-height: 104px;
+}

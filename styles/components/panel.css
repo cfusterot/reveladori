@@ -1,0 +1,82 @@
+/* Operator panel on the right: histogram, then collapsible sections. */
+.panel {
+  background: var(--color-surface);
+  overflow-y: auto;
+}
+
+.sec {
+  padding: var(--space-6) var(--space-7) 14px; /* off-scale: 14px */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sec h2,
+.sec summary {
+  font: 600 var(--text-md)/1.2 var(--font-display);
+  margin: 0 0 var(--space-5);
+  color: var(--color-text);
+  letter-spacing: .01em;
+}
+
+.sec summary {
+  cursor: pointer;
+  margin: 0;
+}
+
+details[open] summary {
+  margin-bottom: var(--space-5);
+}
+
+/* Histogram */
+.hist {
+  padding: var(--space-6) var(--space-7) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#hc {
+  width: 100%;
+  height: 92px;
+  display: block;
+  background: var(--color-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.meta,
+.hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-3) 0 0;
+}
+
+/* Warning line under the histogram */
+.meta.warn {
+  color: var(--color-accent-soft);
+}
+
+/* Hint that carries the main message, e.g. the export size estimate */
+.hint.strong {
+  color: var(--color-text);
+}
+
+/* Colour swatch of the picked film base. Hidden until the script sets
+   style.display once a base has been picked. */
+.sw {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px; /* off-scale */
+  vertical-align: -2px;
+  margin-right: var(--space-3);
+  border: 1px solid var(--color-swatch-border);
+}
+
+/* Subheading inside a section */
+.sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-6) 0 var(--space-1);
+}
+
+/* Crop sliders container */
+#slGeo {
+  margin-top: var(--space-4);
+}

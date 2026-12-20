@@ -1,0 +1,71 @@
+/* The viewer and the overlays that sit on it. The script shows .tag, .busy,
+   .drop and .cropbar by setting style.display, so display:none is their default. */
+.stage {
+  position: relative;
+  background: var(--color-well);
+}
+
+#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.tag {
+  position: absolute;
+  left: var(--space-6);
+  top: var(--space-6);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-scrim-soft);
+  font-size: var(--text-sm);
+  display: none;
+}
+
+/* Top-right tag (zoom level) */
+.tag.right {
+  left: auto;
+  right: var(--space-6);
+}
+
+.busy {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: var(--color-busy-scrim);
+  font-size: var(--text-base);
+}
+
+.busy span {
+  padding: var(--space-5) var(--space-7);
+  border-radius: 8px; /* off-scale */
+  background: var(--color-busy-surface);
+  border: 1px solid var(--color-border);
+}
+
+.drop {
+  position: absolute;
+  inset: var(--space-5);
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-lg);
+  display: none;
+  place-items: center;
+  background: var(--color-drop-fill);
+  font-size: var(--text-lg);
+}
+
+.cropbar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  display: none;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: 10px; /* off-scale */
+  background: var(--color-cropbar);
+  border: 1px solid var(--color-border);
+}

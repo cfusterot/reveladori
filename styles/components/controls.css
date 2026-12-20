@@ -1,0 +1,257 @@
+/* Buttons */
+.btn {
+  min-height: var(--control-h);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-control);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--color-control-hover);
+}
+
+/* Icon buttons */
+.ico {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.ico:hover {
+  background: var(--color-control-hover);
+  color: var(--color-text);
+}
+
+.ico.on {
+  color: var(--color-accent);
+}
+
+.ico.big {
+  min-width: 48px;
+  min-height: var(--control-h-lg);
+}
+
+.icos {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.asp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.asp select {
+  max-width: none;
+}
+
+/* Inline "AUTO" text button next to a slider label */
+.autoB {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 600 var(--text-xs) var(--font-body);
+  letter-spacing: .06em;
+  cursor: pointer;
+  padding: var(--space-1) var(--space-4);
+  border-radius: 5px; /* off-scale */
+}
+
+.autoB:hover {
+  color: var(--color-text);
+  background: var(--color-control-hover);
+}
+
+.btn.on {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  border-color: var(--color-text);
+}
+
+.btn.acc {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+/* Segmented control */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 3px; /* off-scale */
+  border-radius: 9px; /* off-scale */
+  background: var(--color-sunken);
+}
+
+.seg.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.seg.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.sl.dis {
+  opacity: .35;
+  pointer-events: none;
+}
+
+.seg button {
+  min-height: 38px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--text-md);
+  padding: 0 var(--space-1);
+}
+
+.seg button.on {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+/* Slider */
+.sl {
+  padding: 3px 0; /* off-scale */
+}
+
+.sl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-md);
+  cursor: default;
+  user-select: none;
+}
+
+.sl output {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input. --tr is this component's own track fill, set per slider
+   below for the temperature and tint gradients. */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  margin: 0;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: var(--radius-xs);
+  background: var(--tr, var(--color-track));
+}
+
+input[type=range]::-moz-range-track {
+  height: 3px;
+  border-radius: var(--radius-xs);
+  background: var(--tr, var(--color-track));
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -6px; /* centres the 15px thumb on the 3px track */
+  border-radius: 50%;
+  background: var(--color-range-thumb);
+  border: 0;
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-range-thumb);
+  border: 0;
+}
+
+.sl[data-k=temp] {
+  --tr: linear-gradient(90deg, var(--color-temp-cool), var(--color-neutral), var(--color-temp-warm));
+}
+
+.sl[data-k=tint] {
+  --tr: linear-gradient(90deg, var(--color-tint-green), var(--color-neutral), var(--color-tint-magenta));
+}
+
+/* Label + control row */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+}
+
+.row input[type=range] {
+  flex: 1;
+}
+
+select {
+  min-height: var(--control-h);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-control);
+  padding: var(--space-2) var(--space-4);
+  max-width: 62%;
+}
+
+/* Checkbox row */
+.chk {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin-top: var(--space-6);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.chk input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+/* Button group */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.btns .btn {
+  flex: 1 1 auto;
+}
+
+/* Small button size. Must follow .btn. */
+.sm {
+  min-height: var(--control-h-sm);
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+}
