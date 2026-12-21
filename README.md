@@ -20,3 +20,14 @@ again to compare with the original.
 
 Use HTTP even when running locally. Opening `index.html` directly via `file://`
 can prevent the browser from loading the RAW decoder.
+
+## Scanner profiles
+
+The built-in profiles live in [`profiles/`](profiles/README.md). Under
+**Develop**, use **Save profile** to download the selected one as JSON and
+**Load profile** to add your own.
+
+## Languages
+
+The interface is available in English and Spanish. To add another language, see
+[Adding a language](locales/README.md).

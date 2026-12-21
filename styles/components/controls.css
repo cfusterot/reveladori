@@ -221,6 +221,12 @@ select {
   max-width: 62%;
 }
 
+/* A select on its own line, below its label */
+select.wide {
+  width: 100%;
+  max-width: none;
+}
+
 /* Match the chevron inset to the text padding. Keep the system arrow in forced colors. */
 @media (forced-colors: none) {
   select {
