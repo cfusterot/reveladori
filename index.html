@@ -37,8 +37,10 @@
 
   <section class="sec">
     <h2 data-i18n="develop"></h2>
-    <p class="sub flush-top" data-i18n="scanner"></p>
-    <div class="seg two" id="scanSeg"><button data-v="v330">Epson V330</button><button data-v="valoi">Valoi</button></div>
+    <label class="sub flush-top" for="scanSel" data-i18n="scannerProfile"></label>
+    <select class="wide" id="scanSel"></select>
+    <div class="btns"><button class="btn sm" id="profLoad" data-i18n-title="loadProfileTip" data-i18n="loadProfile"></button><button class="btn sm" id="profSave" data-i18n-title="saveProfileTip" data-i18n="saveProfile"></button><button class="btn sm" id="profDel" data-i18n="removeProfile" hidden></button></div>
+    <input type="file" id="profFi" accept=".json,application/json" multiple hidden>
     <p class="sub" data-i18n="film"></p>
     <div class="seg three" id="filmSeg"><button data-v="color" data-i18n-title="colorTip" data-i18n="color"></button><button data-v="bw" data-i18n-title="bwTip" data-i18n="bw"></button><button data-v="slide" data-i18n-title="slideTip" data-i18n="slide"></button></div>
     <p class="hint" id="lookTxt"></p>
@@ -48,7 +50,6 @@
     <p class="hint" id="linesInfo" hidden></p>
     <label class="chk"><input type="checkbox" id="rollMode"><span data-i18n="rollMode"></span></label>
     <div class="row"><span class="hint flush" id="refName" data-i18n="noReference"></span><button class="btn sm" id="setRef" data-i18n="setReference"></button></div>
-    <p class="hint" data-i18n="calibration"></p>
   </section>
 
   <section class="sec"><h2 data-i18n="basic"></h2>
@@ -118,32 +119,29 @@
 <script src="i18n.js"></script>
 <script src="locales/en.js"></script>
 <script src="locales/es.js"></script>
+<script src="profiles.js"></script>
+<script src="profiles/epson-v330-frontier.js"></script>
+<script src="profiles/epson-v330-opticolor200.js"></script>
+<script src="profiles/epson-v330-fotos-viejas.js"></script>
+<script src="profiles/epson-v330-kodachrome.js"></script>
+<script src="profiles/valoi-frontier.js"></script>
 <script src="muestra.js"></script>
 <script>
 {
 const {translate:tr,number:fmtNumber}=i18n;
+profiles.restore();
 const $=s=>document.querySelector(s);
 const RAWX=/\.(raf|arw|nef|nrw|cr2|cr3|crw|dng|orf|rw2|pef|srw|raw|rwl|3fr|iiq|erf|kdc|mos|mrw|x3f)$/i;
 const PREV_MAX=2200, STOPS=6.5, MID=0.5;
 const I3=[[1,0,0],[0,1,0],[0,0,1]];
-const PROFILES={
-  v330:{name:'Epson V330',g0:2.2,R:[.633,.811,1.124],kx:[-.3,1.5],ae:[1.8,.75,.03],aeMax:.28,
-    C:[[.0045,.0102,.047,.0741,.1784,.3415,.5485,.7722,.8933,.9561,1.0024,1.0487,1.095,1.1231,1.1513,1.1794,1.2075],[.0028,.015,.0784,.0999,.1586,.3321,.4864,.6412,.7766,.8651,.9772,1.0053,1.0335,1.0616,1.0897,1.1178,1.146],[-.0206,.0085,.0249,.1328,.1554,.3146,.4919,.6426,.7768,.8558,.9103,.9111,.9623,.9904,1.0185,1.0467,1.0748]],
-    mat:[[.8875,.0237,.0646],[.0568,.8276,.1081],[.0005,.3251,.6896]],
-    txt:'profileV330'},
-  valoi:{name:'Valoi',g0:1,R:[1.15,1.35,1.75],kx:[-.3,1.5],
-    C:[[.0637,.0845,.1013,.1073,.2848,.6428,.8393,.9426,.9867,1.007,1.0274,1.0479,1.0684,1.089,1.1095,1.1301,1.1506],[-.0313,.0177,.0684,.122,.3183,.5975,.7599,.8924,.9607,.9927,.9986,1.0008,1.0039,1.0072,1.0105,1.0139,1.0173],[-.0962,-.0245,.0462,.115,.2994,.5082,.6862,.8405,.8789,.9121,.9262,.93,.93,.9345,.9345,.9345,.9345]],
-    mat:[[1.0479,-.021,-.0407],[.0617,.942,-.0149],[-.0314,.4091,.6524]],
-    txt:'profileValoi'},
-  bw:{cLo:.9,cHi:.55,oLo:.015,oHi:.985,txt:'profileBW'},
-  slide:{txt:'profileSlide'}
-};
 const I0=[0,0,0];
-function lookP(S){const sc=PROFILES[S.scanner]||PROFILES.v330;
-  if(S.film==='bw')return {...PROFILES.bw,bw:true,g0:sc.g0,sat:1,mat:I3,sh:I0,hi:I0};
-  if(S.film==='slide')return {slide:true,g0:sc.g0,sat:1,mat:I3,sh:I0,hi:I0};
-  return {slope:[1,1,1],off:I0,sat:1,mat:I3,sh:I0,hi:I0,oLo:0,oHi:1,cLo:.55,cHi:.55,...sc}}
-const DEF={scanner:'v330',film:'color',gamma:2.2,temp:0,tint:0,expo:0,contrast:0,hl:0,sh:0,wh:0,bl:0,vib:0,sat:0,sharp:20,base:null,gshift:null,neutral:null,rot:0,flip:false,angle:0,crop:{x:0,y:0,w:1,h:1},aspect:'orig'};
+const BW={cLo:.9,cHi:.55,oLo:.015,oHi:.985};
+function lookP(S){const p=profiles.get(S.scanner),neutral={g0:p.gamma,sat:1,mat:I3,sh:I0,hi:I0};
+  if(S.film==='bw')return {...BW,...neutral,...p.look.bw,bw:true};
+  if(S.film==='slide')return {...neutral,...p.look.slide,slide:true};
+  /* a profile without color curves, such as a slide-only one, falls back to a generic S curve */
+  return {slope:[1,1,1],off:I0,oLo:0,oHi:1,cLo:.55,cHi:.55,...neutral,...p.look.color}}
+const DEF={scanner:profiles.auto('tiff'),film:'color',gamma:2.2,temp:0,tint:0,expo:0,contrast:0,hl:0,sh:0,wh:0,bl:0,vib:0,sat:0,sharp:20,base:null,gshift:null,neutral:null,rot:0,flip:false,angle:0,crop:{x:0,y:0,w:1,h:1},aspect:'orig'};
 const GEO=['rot','flip','angle','crop','aspect'];
 const SL={
   slBasic:[['#','whiteBalance'],['temp','temperature',-100,100,1],['tint','tint',-100,100,1],['#','tone'],['expo','exposure',-3,3,.05],['contrast','contrast',-100,100,1],['hl','highlights',-100,100,1],['sh','shadows',-100,100,1],['wh','whites',-100,100,1],['bl','blacks',-100,100,1],['#','presence'],['vib','vibrance',-100,100,1],['sat','saturation',-100,100,1],['sharp','sharpness',0,100,1]],
@@ -404,10 +402,12 @@ let l1Key='',l1=null;
 function loFor(S,st,D){if(!S.base)return st.lo;const ok=S.base.map(v=>v<62000);if(!ok.some(Boolean))return st.lo;
   const bd=S.base.map(v=>D[clamp(Math.round(v),1,65535)]);let k=0,n=0;for(let c=0;c<3;c++)if(ok[c]){k+=st.lo[c]-bd[c];n++}k/=n;
   return bd.map((v,c)=>ok[c]?v+k:st.lo[c])}
-function aeFor(P,st,gs){let ae=0;if(P.ae){ae=P.ae[2];if(st.d95){let x95=0;for(let c=0;c<3;c++)x95+=(st.d95[c]-st.lo[c])/(P.R[c]*gs)/3;ae-=Math.min(P.aeMax||9,P.ae[0]*Math.max(0,x95-P.ae[1]))}}
+function aeFor(P,st,gs){let ae=0;if(P.ae){ae=P.ae[2];if(st.d95){let x95=0;for(let c=0;c<3;c++)x95+=(st.d95[c]-st.lo[c])/(P.R[c]*gs)/3;ae-=Math.min(P.aeMax??9,P.ae[0]*Math.max(0,x95-P.ae[1]))}}
+  /* per-frame exposure from the midtone density: [strength, reference, limit] */
+  if(P.ae_medios&&st.d50){let x50=0;for(let c=0;c<3;c++)x50+=(st.d50[c]-st.lo[c])/(P.R[c]*gs)/3;const [k,ref,max]=P.ae_medios;ae+=clamp(k*(ref-x50),-max,max)}
   /* midtone guard: highlight protection must not sink the whole frame. Lift part of the way towards a normal mid-grey,
      but never so far that the brightest 5 % of the picture burns out, and never below the highlight-protected value */
-  if(P.C&&st.d50&&st.d95){const xof=d=>{let s=0;for(let c=0;c<3;c++)s+=(d[c]-st.lo[c])/(P.R[c]*gs)/3;return s};
+  if(P.levantar_medios&&P.C&&st.d50&&st.d95){const xof=d=>{let s=0;for(let c=0;c<3;c++)s+=(d[c]-st.lo[c])/(P.R[c]*gs)/3;return s};
     const aeH=ae,xm=xof(st.d50)+ae,inv=v=>{let a=-3,b=5;for(let it=0;it<40;it++){const m=(a+b)/2;if(curveAt(P,1,m)<v)a=m;else b=m}return (a+b)/2};
     if(curveAt(P,1,xm)<.3){ae+=(inv(.32)-xm)*.6;
       const x95=xof(st.d95)+ae;if(curveAt(P,1,x95)>.95)ae-=x95-inv(.95);
@@ -424,7 +424,7 @@ function negShift(S,st,s,amt,tg){tg=tg||[1,1,1];
     return clamp(((a+b)/2-xo(c))*(amt||1),-.5,.5)});
 }
 function getL1(S,st){
-  const key=[S.scanner,S.film,S.gamma,S.temp,S.tint,S.expo,st.lo,st.hi,st.d95,S.base,S.gshift,S.neutral].join('|');if(key===l1Key)return l1;
+  const key=[S.scanner,profiles.get(S.scanner).revision,S.film,S.gamma,S.temp,S.tint,S.expo,st.lo,st.hi,st.d95,st.d50,S.base,S.gshift,S.neutral].join('|');if(key===l1Key)return l1;
   const P=lookP(S),D=densT(S.gamma),wb=[S.temp*.006,-S.tint*.005,-S.temp*.006],out=[];
   if(P.bw){
     const sig=t=>{const k=P.cLo+(P.cHi-P.cLo)*(.5+.5*Math.tanh(t*.8));return 1/(1+Math.exp(-k*t))};
@@ -433,10 +433,14 @@ function getL1(S,st){
     l1Key=key;return l1=[L];
   }
   if(P.slide){
-    const wl=st.lo.map(d=>Math.pow(10,-d)),m=(wl[0]+wl[1]+wl[2])/3;let ws=wl.map(v=>.5*v+.5*m);
+    const wl=st.lo.map(d=>Math.pow(10,-d)),m=(wl[0]+wl[1]+wl[2])/3;const bal=P.balance??.5;let ws=wl.map(v=>bal*v+(1-bal)*m);
     if(S.neutral){const lin=S.neutral.map(v=>Math.pow(10,-D[clamp(Math.round(v),1,65535)])),lm=(lin[0]+lin[1]+lin[2])/3,Wt=(wl[0]*lm/lin[0]+wl[1]*lm/lin[1]+wl[2]*lm/lin[2])/3;ws=lin.map(v=>Wt*v/lm)}
     for(let c=0;c<3;c++){const k=Math.pow(2,S.expo+wb[c]*1.2)/ws[c],L=new Float32Array(65536);
-      for(let i=0;i<65536;i++){const l=Math.pow(10,-D[i])*k;L[i]=l>=1?1:Math.pow(l,1/2.2)}out.push(L)}
+      /* negro: share of the slide's veil to remove. The cap protects frames that have no real black */
+      const bk=(P.negro||0)*Math.min(.05,Math.pow(10,-st.hi[c])/ws[c])*ws[c],kb=k*ws[c]/(ws[c]-bk),C=P.curva&&P.curva[c];
+      for(let i=0;i<65536;i++){const l=(Math.pow(10,-D[i])-bk)*kb;let v=l>=1?1:l<=0?0:Math.pow(l,1/2.2);
+        if(C){const u=v*(C.length-1),j=Math.min(u|0,C.length-2);v=C[j]+(C[j+1]-C[j])*(u-j)}
+        L[i]=v}out.push(L)}
     l1Key=key;return l1=out;
   }
   const LO=loFor(S,st,D),G=S.gshift||[0,0,0];
@@ -549,7 +553,7 @@ function buildRaw(){const p=curP;rawC.width=p.w;rawC.height=p.h;const im=new Ima
   for(let j=0,i=0,o=0;j<p.w*p.h;j++,i+=3,o+=4){im.data[o]=p.data[i]>>8;im.data[o+1]=p.data[i+1]>>8;im.data[o+2]=p.data[i+2]>>8;im.data[o+3]=255}
   rawC.getContext('2d').putImageData(im,0,0)}
 let zoom=0,split=.5;const pan={x:.5,y:.5},FS={key:'',c:null};let fsT=0;
-function fullKey(){if(!cur)return '';const o={...cur.S};GEO.forEach(k=>delete o[k]);return cur.id+'|'+JSON.stringify(o)+'|'+JSON.stringify(statsFor(cur))}
+function fullKey(){if(!cur)return '';const o={...cur.S};GEO.forEach(k=>delete o[k]);return cur.id+'|'+profiles.get(cur.S.scanner).revision+'|'+JSON.stringify(o)+'|'+JSON.stringify(statsFor(cur))}
 function zoomTag(){
   const tag=$('#zoomTag');
   const label=zoom?zoom.toLocaleString(document.documentElement.lang,{style:'percent'}):tr('fit');
@@ -676,9 +680,9 @@ document.querySelectorAll('.sl').forEach(el=>{
 function syncUI(){
   if(!cur)return;const S=cur.S;
   document.querySelectorAll('.sl').forEach(el=>{const k=el.dataset.k,v=k==='q'?EX.q:S[k];el.querySelector('input').value=v;el.querySelector('output').textContent=fmtV(k,v)});
-  document.querySelectorAll('#scanSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.scanner));
+  const pf=profiles.get(S.scanner);$('#scanSel').value=pf.id;$('#profDel').hidden=!pf.custom;
   document.querySelectorAll('#filmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.film));
-  $('#lookTxt').textContent=tr((S.film==='bw'?PROFILES.bw:S.film==='slide'?PROFILES.slide:PROFILES[S.scanner]).txt);
+  $('#lookTxt').textContent=profiles.resolve(S.scanner)?profileText(pf,S.film):tr('profileMissing',{name:S.scanner,used:pf.name});
   const isSl=S.film==='slide',bw=S.film==='bw',hasB=!isSl&&!bw&&!!S.base,hasG=!bw&&!!(isSl?S.neutral:S.gshift);
   $('#pickB').disabled=isSl||bw;document.querySelectorAll('#refs button').forEach(b=>b.disabled=bw);$('#autoG').disabled=bw;$('#pickXr').hidden=!(hasB||hasG);$('#pickXB').hidden=!hasB;$('#pickXG').hidden=!hasG;
   $('#pickSw').style.display=hasB?'inline-block':'none';if(hasB)$('#pickSw').style.background='rgb('+S.base.map(v=>v>>8).join(',')+')';
@@ -690,7 +694,28 @@ function syncUI(){
   $('#linesInfo').hidden=!cur.linesFixed;$('#linesInfo').textContent=tr('corrected',{count:cur.linesFixed||0});$('#refName').textContent=rollRef?tr('reference',{name:rollRef.id===demo.id?demo.name:rollRef.name}):tr('noReference');
   $('#clipW').hidden=!(cur.stats&&cur.stats.clip>.005);const d=cur.dims;$('#meta').textContent=cur.name+(d?` · ${d.w}×${d.h} px · ${typeof d.bits==='number'?d.bits+' bits':d.bits}`:'');
 }
-$('#scanSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;cur.S.scanner=b.dataset.v;cur.S.gamma=PROFILES[b.dataset.v].g0===1&&RAWX.test(cur.name)?1:cur.S.gamma;syncUI();commit();schedule(2)});
+/* scanner profiles: the built-in ones come from profiles/, the rest from JSON files */
+function renderScanners(){$('#scanSel').replaceChildren(...profiles.list().map(p=>new Option(p.name,p.id)))}
+/* profile texts are written in Spanish; the built-in ones can have a translation under profile.<id>.<film> */
+function profileText(p,film){const own=p.data[film]?.texto||'';if(p.custom||document.documentElement.lang==='es')return own;const k='profile.'+p.id+'.'+film,t=tr(k);return t===k?own:t}
+function setScanner(id){if(!cur)return;const p=profiles.get(id),S=cur.S;S.scanner=id;if(p.film)S.film=p.film;if(p.gamma===1&&RAWX.test(cur.name))S.gamma=1;syncUI();commit();schedule(3)}
+async function loadProfiles(files){
+  const ids=[];let stored=true,err='';
+  for(const file of files){try{const r=profiles.load(await file.text());ids.push(r.id);stored=stored&&r.stored}
+    catch(e){err=e.key?tr(e.key,{name:file.name,...e.values}):tr('readFailed')}}
+  const last=ids.at(-1);
+  if(last){renderScanners();setScanner(last);frames.forEach(f=>{if(f!==cur&&ids.includes(profiles.resolve(f.S.scanner)))queueThumb(f)})}
+  if(err)toast(err);else if(last)toast(tr(stored?'profileLoaded':'profileNotStored',{name:profiles.get(last).name}));
+}
+$('#scanSel').onchange=e=>setScanner(e.target.value);
+$('#profLoad').onclick=()=>$('#profFi').click();
+$('#profFi').onchange=e=>{loadProfiles([...e.target.files]);e.target.value=''};
+$('#profSave').onclick=()=>{const p=profiles.get($('#scanSel').value);
+  save((p.id+'_v'+p.data.version).replace(/[^\p{L}\p{N} ._-]/gu,'_')+'.json',new Blob([profiles.serialize(p)],{type:'application/json'}))};
+$('#profDel').onclick=()=>{if(!cur)return;const p=profiles.get(cur.S.scanner);if(!p.custom)return;
+  const using=frames.filter(f=>profiles.resolve(f.S.scanner)===p.id);profiles.remove(p.id);renderScanners();
+  using.forEach(f=>{if(!profiles.resolve(f.S.scanner))f.S.scanner=profiles.auto(RAWX.test(f.name)?'raw':'tiff');if(f===cur)return;persist(f);queueThumb(f)});
+  syncUI();commit();schedule(3);toast(tr('profileRemoved',{name:p.name}))};
 $('#filmSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;cur.S.film=b.dataset.v;syncUI();commit();schedule(2)});
 $('#gamma').addEventListener('change',e=>{if(!cur)return;cur.S.gamma=+e.target.value;commit();schedule(3)});
 $('#aspect').addEventListener('change',e=>{if(!cur)return;cur.S.aspect=e.target.value;const {W,H}=fdims(cur.S,curP.w,curP.h);fitAspect(cur.S,W,H);commit();schedule(3)});
@@ -806,7 +831,7 @@ function commit(){if(!cur)return;const j=JSON.stringify(cur.S),p=lastJ.get(cur.i
 function undoIt(){const u=undo.pop();if(!u)return toast(tr('noUndo'));u.f.S=JSON.parse(u.j);lastJ.set(u.f.id,u.j);persist(u.f);u.f.stats=null;if(cur!==u.f)select(u.f);else{syncUI();schedule(3)}}
 const pkey=f=>'revelador:'+f.name+':'+f.size;
 function persist(f){if(f.kind!=='file')return;try{localStorage.setItem(pkey(f),JSON.stringify(f.S))}catch(e){}}
-function restore(f){try{const v=localStorage.getItem(pkey(f));if(v){const o={...clone(DEF),...JSON.parse(v)};if(!JSON.parse(v).scanner)o.scanner=RAWX.test(f.name)?'valoi':'v330';if(!RAWX.test(f.name)&&o.scanner==='valoi'){o.scanner='v330';o.gamma=2.2}delete o.look;delete o.amt;return o}}catch(e){}return null}
+function restore(f){try{const v=localStorage.getItem(pkey(f));if(v){const o={...clone(DEF),...JSON.parse(v)};if(!JSON.parse(v).scanner)o.scanner=profiles.auto(RAWX.test(f.name)?'raw':'tiff');if(!RAWX.test(f.name)&&o.scanner==='valoi'){o.scanner=profiles.auto('tiff');o.gamma=2.2}/* photos edited with the former V330 profile keep their look */if(o.scanner==='v330')o.scanner='epson-v330-fotos-viejas';o.scanner=profiles.resolve(o.scanner)||o.scanner;delete o.look;delete o.amt;return o}}catch(e){}return null}
 
 /* ---------- frames, strip, thumbs ---------- */
 function renderStrip(){
@@ -842,10 +867,11 @@ async function select(f){
   finally{if(cur===f)busy(false)}
 }
 function addFiles(list){
+  const js=[...list].filter(f=>/\.json$/i.test(f.name));if(js.length){loadProfiles(js);if(js.length===list.length)return}
   const fs=[...list].filter(f=>/\.(tiff?|jpe?g|png)$/i.test(f.name)||RAWX.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(!fs.length)return toast(tr('supported'));
   frames=frames.filter(f=>f.kind!=='demo');
-  const nw=fs.map(file=>{const f={id:nid++,kind:'file',file,name:file.name,size:file.size,S:clone(DEF),stats:null,thumb:''};const r=restore(f);if(r){f.S=r;f.restored=true}else if(RAWX.test(file.name)){f.S.gamma=1;f.S.scanner='valoi'}if(!r&&autoFlip)f.S.flip=true;return f});
+  const nw=fs.map(file=>{const f={id:nid++,kind:'file',file,name:file.name,size:file.size,S:clone(DEF),stats:null,thumb:''};const r=restore(f);if(r){f.S=r;f.restored=true}else if(RAWX.test(file.name)){f.S.gamma=1;f.S.scanner=profiles.auto('raw')}if(!r&&autoFlip)f.S.flip=true;return f});
   frames.push(...nw);setBefore(false);select(nw[0]);nw.slice(1).forEach(queueThumb);
 }
 $('#add').onclick=()=>$('#fi').click();
@@ -950,7 +976,7 @@ $('#eGo').onclick=()=>{$('#eModal').style.display='none';$('#expAll').click()};
 
 /* estimated weight of one exported photo: the preview is encoded at the chosen quality and scaled to the export's pixel count */
 function qVis(){const r=document.querySelector('.sl[data-k=q]');if(r)r.hidden=EX.fmt!=='jpg'}
-const MBs=b=>fmtNumber(b/1048576,b>1e7?0:1)+' MB';
+const MBs=b=>b<1e5?fmtNumber(b/1024,1)+' KB':fmtNumber(b/1048576,b>1e7?0:1)+' MB';
 let estT=0,estN=0;function estSoon(){clearTimeout(estT);estT=setTimeout(est,300)}
 async function est(){
   const out=[$('#qEst'),$('#eEst')],set=t=>out.forEach(e=>e.textContent=t);
@@ -1005,6 +1031,7 @@ i18n.init($('#language'),()=>{
   renderStrip();
   schedule(1);
 });
+renderScanners();
 frames.push(demo);select(demo).then(()=>setBefore(true));
 renderStrip();
 }

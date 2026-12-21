@@ -71,6 +71,7 @@ details[open] summary {
 
 /* Subheading inside a section */
 .sub {
+  display: block;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   margin: var(--space-6) 0 var(--space-1);
